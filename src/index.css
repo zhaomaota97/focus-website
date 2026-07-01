@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/* ---- 设计令牌（还原自原站点的 CSS 变量） ---- */
+@theme {
+  --color-blush: #f8e8ee;
+  --color-cream: #fff8ee;
+  --color-ink: #1a1424;
+  --color-lilac: #c9a0dc;
+  --color-sky: #7dd3fc;
+  --color-amber: #fbbf24;
+
+  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-blob: blob 10s ease-in-out infinite;
+}
+
+/* 有机形变的 blob 动画 */
+@keyframes blob {
+  0%,
+  100% {
+    border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+  }
+  50% {
+    border-radius: 58% 42% 34% 66% / 60% 55% 45% 40%;
+  }
+}
+
+/* display 字体：Outfit + 加粗 + 收紧字距 */
+@utility font-display {
+  font-family: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 贴纸风硬阴影 */
+@utility shadow-sticker {
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+@utility shadow-sticker-amber {
+  box-shadow: 10px 10px 0 color-mix(in oklab, var(--color-amber) 70%, black);
+}
+@utility shadow-sticker-lilac {
+  box-shadow: 10px 10px 0 color-mix(in oklab, var(--color-lilac) 80%, black);
+}
+@utility shadow-sticker-sky {
+  box-shadow: 10px 10px 0 color-mix(in oklab, var(--color-sky) 70%, black);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-blush);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* 键盘可访问性:统一的焦点环 */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
