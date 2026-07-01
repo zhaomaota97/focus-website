@@ -1,47 +1,110 @@
-// 非 ning / 未登录访客看到的静态「专注」页。仅站主 ning 能看到完整官网导航。
-export default function StaticFocus({ authed, onLogin }) {
+// 「专注 · Focus」遮挡页：非站主 / 未登录访客看到的静态内容页。
+// 目的：把 focus.beer 伪装成一个讲「专注」的内容站，不暴露真实项目导航。
+// 仅站主 ning 登录后才看到完整官网。（右下角有极不起眼的登录入口，供站主唤起 Logto。）
+
+const BENEFITS = [
+  '专注于当下，能显著降低被信息轰炸带来的内耗与不安。',
+  '长时间沉浸于一件事，效率与质量都远高于频繁切换。',
+  '专注一点点，时间会把微小的坚持放大成巨大的成就。',
+]
+
+const PEOPLE = [
+  {
+    who: '达尔文',
+    text: '专注于同一个课题，反复观察、记录、推敲，最终写出改变世界的《物种起源》。',
+  },
+  {
+    who: '乔布斯',
+    text: '“专注和简单一直是我的秘诀之一。”——他专注，把产品线砍到极简。',
+  },
+  {
+    who: '牛顿',
+    text: '被问及如何发现万有引力，他答：“我一直在想它。”专注，是其一切发现的源头。',
+  },
+]
+
+export default function StaticFocus({ onLogin }) {
   return (
-    <main className="min-h-screen w-full bg-blush text-ink font-sans overflow-x-hidden flex items-center justify-center px-6">
-      <div className="pointer-events-none fixed -top-20 -right-24 h-72 w-72 bg-sky/50 blur-3xl animate-blob" />
-      <div className="pointer-events-none fixed bottom-0 -left-24 h-80 w-80 bg-lilac/50 blur-3xl animate-blob" />
+    <main
+      style={{
+        minHeight: '100vh',
+        background: '#faf9f6',
+        color: '#1f2328',
+        fontFamily: '"PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif',
+        lineHeight: 1.85,
+      }}
+    >
+      <div style={{ maxWidth: 680, margin: '0 auto', padding: '72px 24px 80px' }}>
+        <header style={{ marginBottom: 40 }}>
+          <div style={{ fontSize: 13, letterSpacing: '0.12em', color: '#9a9a93', fontWeight: 600 }}>
+            FOCUS
+          </div>
+          <h1 style={{ fontSize: 'clamp(30px, 6vw, 46px)', fontWeight: 800, letterSpacing: '-0.02em', margin: '8px 0 0' }}>
+            专注网 · Focus
+          </h1>
+          <p style={{ fontSize: 17, color: '#5b6069', margin: '16px 0 0' }}>
+            专注，是把分散的注意力收拢于一处的能力。在信息纷扰的时代，
+            能长时间沉浸于一件事，本身就是一种稀缺的天赋。
+          </p>
+        </header>
 
-      <div className="relative text-center max-w-md">
-        <div className="mx-auto mb-8 flex items-center justify-center gap-2.5 font-display text-2xl">
-          <span className="inline-block h-5 w-5 rounded-md bg-lilac border-2 border-ink" />
-          focus.beer
-        </div>
+        <section style={{ marginBottom: 44 }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 14px' }}>专注的好处</h2>
+          <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+            {BENEFITS.map((b) => (
+              <li key={b} style={{ display: 'flex', gap: 12, padding: '7px 0', color: '#3a3f47' }}>
+                <span style={{ color: '#c79a3e', flex: 'none' }}>—</span>
+                {b}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <h1 className="font-display text-[clamp(2.4rem,8vw,4rem)] font-bold leading-[1.02] tracking-tight -rotate-1">
-          一处安静的
-          <br />
-          <span className="relative inline-block">
-            <span className="relative z-10">造物空间</span>
-            <span className="absolute inset-x-0 bottom-1 h-3.5 bg-amber -z-0 -skew-y-2" />
-          </span>
-        </h1>
+        <section style={{ marginBottom: 44 }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 16px' }}>专注而成就的人</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {PEOPLE.map((p) => (
+              <div
+                key={p.who}
+                style={{
+                  background: '#fff',
+                  border: '1px solid #ecebe6',
+                  borderRadius: 14,
+                  padding: '18px 20px',
+                }}
+              >
+                <div style={{ fontWeight: 700, marginBottom: 4 }}>{p.who}</div>
+                <div style={{ color: '#5b6069', fontSize: 15 }}>{p.text}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <p className="mt-7 text-ink/70 leading-relaxed">
-          ning 的个人 AI 项目集。 完整导航仅站主可见，你可以登录你的账号继续使用各款应用。
-        </p>
+        <blockquote
+          style={{
+            margin: 0,
+            padding: '20px 24px',
+            borderLeft: '3px solid #c79a3e',
+            background: '#f5f2ea',
+            borderRadius: '0 12px 12px 0',
+            fontSize: 17,
+            fontWeight: 500,
+            color: '#37342c',
+          }}
+        >
+          专注一点点，时间会把微小的坚持，放大成巨大的成就。
+        </blockquote>
 
-        <div className="mt-9 flex items-center justify-center">
-          {authed ? (
-            <span className="inline-flex items-center gap-2 rounded-2xl bg-cream border-[3px] border-ink px-6 py-3.5 text-sm font-bold">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-              已登录
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={onLogin}
-              className="inline-flex items-center gap-2 rounded-2xl bg-ink text-blush px-7 py-4 text-sm font-bold shadow-sticker hover:-translate-y-1 transition-transform"
-            >
-              登录 →
-            </button>
-          )}
-        </div>
-
-        <footer className="mt-14 text-xs text-ink/40">© 2026 focus.beer · built by one person, with love</footer>
+        <footer style={{ marginTop: 56, paddingTop: 20, borderTop: '1px solid #eeede8', fontSize: 12.5, color: '#a9a9a2', display: 'flex', justifyContent: 'space-between' }}>
+          <span>© 2026 focus.beer</span>
+          <button
+            onClick={onLogin}
+            style={{ background: 'transparent', border: 0, color: '#c9c9c2', cursor: 'pointer', fontSize: 12.5, padding: 0 }}
+            aria-label="登录"
+          >
+            ·
+          </button>
+        </footer>
       </div>
     </main>
   )
