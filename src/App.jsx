@@ -396,14 +396,26 @@ function About() {
 
 function Footer() {
   return (
-    <footer className="border-t-2 border-dashed border-ink/20 pt-8 pb-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-      <div className="flex items-center gap-2 font-semibold">
-        <span className="inline-block h-3 w-3 rounded-md bg-lilac border-2 border-ink" />© 2026
-        focus.beer · built by one person, with love
+    <footer className="border-t-2 border-dashed border-ink/20 pt-8 pb-4 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2 font-semibold">
+          <span className="inline-block h-3 w-3 rounded-md bg-lilac border-2 border-ink" />© 2026
+          focus.beer · built by one person, with love
+        </div>
+        <div className="flex items-center gap-2 opacity-70">
+          <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+          all systems operational · Shanghai
+        </div>
       </div>
-      <div className="flex items-center gap-2 opacity-70">
-        <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-        all systems operational · 14:30 · Shanghai
+      <div className="mt-4 text-center text-ink/45">
+        <a
+          href="http://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-ink transition-colors"
+        >
+          沪ICP备2026027285号-1
+        </a>
       </div>
     </footer>
   )

@@ -95,15 +95,27 @@ export default function StaticFocus({ onLogin }) {
           专注一点点，时间会把微小的坚持，放大成巨大的成就。
         </blockquote>
 
-        <footer style={{ marginTop: 56, paddingTop: 20, borderTop: '1px solid #eeede8', fontSize: 12.5, color: '#a9a9a2', display: 'flex', justifyContent: 'space-between' }}>
-          <span>© 2026 focus.beer</span>
-          <button
-            onClick={onLogin}
-            style={{ background: 'transparent', border: 0, color: '#c9c9c2', cursor: 'pointer', fontSize: 12.5, padding: 0 }}
-            aria-label="登录"
-          >
-            ·
-          </button>
+        <footer style={{ marginTop: 56, paddingTop: 20, borderTop: '1px solid #eeede8', fontSize: 12.5, color: '#a9a9a2' }}>
+          <div style={{ textAlign: 'center' }}>
+            <a
+              href="http://beian.miit.gov.cn/"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: '#a9a9a2', textDecoration: 'none' }}
+            >
+              沪ICP备2026027285号-1
+            </a>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
+            <span>© 2026 focus.beer</span>
+            <button
+              onClick={onLogin}
+              style={{ background: 'transparent', border: 0, color: '#c9c9c2', cursor: 'pointer', fontSize: 12.5, padding: 0 }}
+              aria-label="登录"
+            >
+              ·
+            </button>
+          </div>
         </footer>
       </div>
     </main>
