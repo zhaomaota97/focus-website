@@ -1,6 +1,6 @@
 // 「专注 · Focus」遮挡页：非站主 / 未登录访客看到的静态内容页。
 // 目的：把 focus.beer 伪装成一个讲「专注」的内容站，不暴露真实项目导航。
-// 仅站主 ning 登录后才看到完整官网。（右下角有极不起眼的登录入口，供站主唤起 Logto。）
+// 右上角提供登录 / 显示当前登录用户；仅站主 ning 登录后才看到完整官网。
 
 const BENEFITS = [
   '专注于当下，能显著降低被信息轰炸带来的内耗与不安。',
@@ -23,7 +23,8 @@ const PEOPLE = [
   },
 ]
 
-export default function StaticFocus({ onLogin }) {
+export default function StaticFocus({ user, authed, onLogin, onLogout }) {
+  const name = user?.username || user?.name || '账号'
   return (
     <main
       style={{
@@ -34,6 +35,33 @@ export default function StaticFocus({ onLogin }) {
         lineHeight: 1.85,
       }}
     >
+      {/* 右上角：登录 / 当前用户 */}
+      <div style={{ position: 'fixed', top: 18, right: 18, zIndex: 10 }}>
+        {authed ? (
+          <button
+            onClick={onLogout}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              background: '#fff', border: '1px solid #e6e4de', borderRadius: 999,
+              padding: '7px 14px', fontSize: 13, fontWeight: 600, color: '#3a3f47', cursor: 'pointer',
+            }}
+          >
+            <span style={{ width: 6, height: 6, borderRadius: 999, background: '#4caf50', display: 'inline-block' }} />
+            {name} · 退出
+          </button>
+        ) : (
+          <button
+            onClick={onLogin}
+            style={{
+              background: '#1f2328', color: '#fff', border: 0, borderRadius: 999,
+              padding: '8px 18px', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+            }}
+          >
+            登录
+          </button>
+        )}
+      </div>
+
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '72px 24px 80px' }}>
         <header style={{ marginBottom: 40 }}>
           <div style={{ fontSize: 13, letterSpacing: '0.12em', color: '#9a9a93', fontWeight: 600 }}>
@@ -66,12 +94,7 @@ export default function StaticFocus({ onLogin }) {
             {PEOPLE.map((p) => (
               <div
                 key={p.who}
-                style={{
-                  background: '#fff',
-                  border: '1px solid #ecebe6',
-                  borderRadius: 14,
-                  padding: '18px 20px',
-                }}
+                style={{ background: '#fff', border: '1px solid #ecebe6', borderRadius: 14, padding: '18px 20px' }}
               >
                 <div style={{ fontWeight: 700, marginBottom: 4 }}>{p.who}</div>
                 <div style={{ color: '#5b6069', fontSize: 15 }}>{p.text}</div>
@@ -82,21 +105,17 @@ export default function StaticFocus({ onLogin }) {
 
         <blockquote
           style={{
-            margin: 0,
-            padding: '20px 24px',
-            borderLeft: '3px solid #c79a3e',
-            background: '#f5f2ea',
-            borderRadius: '0 12px 12px 0',
-            fontSize: 17,
-            fontWeight: 500,
-            color: '#37342c',
+            margin: 0, padding: '20px 24px', borderLeft: '3px solid #c79a3e',
+            background: '#f5f2ea', borderRadius: '0 12px 12px 0',
+            fontSize: 17, fontWeight: 500, color: '#37342c',
           }}
         >
           专注一点点，时间会把微小的坚持，放大成巨大的成就。
         </blockquote>
 
         <footer style={{ marginTop: 56, paddingTop: 20, borderTop: '1px solid #eeede8', fontSize: 12.5, color: '#a9a9a2' }}>
-          <div style={{ textAlign: 'center' }}>
+          <div>© 2026 focus.beer</div>
+          <div style={{ textAlign: 'center', marginTop: 16 }}>
             <a
               href="http://beian.miit.gov.cn/"
               target="_blank"
@@ -105,16 +124,6 @@ export default function StaticFocus({ onLogin }) {
             >
               沪ICP备2026027285号-1
             </a>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
-            <span>© 2026 focus.beer</span>
-            <button
-              onClick={onLogin}
-              style={{ background: 'transparent', border: 0, color: '#c9c9c2', cursor: 'pointer', fontSize: 12.5, padding: 0 }}
-              aria-label="登录"
-            >
-              ·
-            </button>
           </div>
         </footer>
       </div>

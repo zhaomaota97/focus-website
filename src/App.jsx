@@ -11,10 +11,11 @@ import {
   CHANGELOG,
 } from './data.js'
 import StaticFocus from './StaticFocus.jsx'
-import { REDIRECT_URI, DEV } from './logto.js'
+import { REDIRECT_URI, POST_LOGOUT_URI, DEV } from './logto.js'
 
-function Navbar({ user }) {
+function Navbar({ user, onLogout }) {
   const [open, setOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const name = user?.username || user?.name || '站主'
 
   return (
@@ -39,10 +40,28 @@ function Navbar({ user }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-            {name}
-          </span>
+          <div className="relative hidden sm:block" onMouseLeave={() => setMenuOpen(false)}>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+              {name}
+              <span className="opacity-70">▾</span>
+            </button>
+            {menuOpen && (
+              <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
+                >
+                  退出登录
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* 汉堡按钮:仅移动端 */}
           <button
@@ -91,9 +110,13 @@ function Navbar({ user }) {
                 {l.label}
               </a>
             ))}
-            <span className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center">
-              {name}
-            </span>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
+            >
+              {name} · 退出登录
+            </button>
           </div>
         )}
       </nav>
@@ -396,18 +419,12 @@ function About() {
 
 function Footer() {
   return (
-    <footer className="border-t-2 border-dashed border-ink/20 pt-8 pb-4 text-xs">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 font-semibold">
-          <span className="inline-block h-3 w-3 rounded-md bg-lilac border-2 border-ink" />© 2026
-          focus.beer · built by one person, with love
-        </div>
-        <div className="flex items-center gap-2 opacity-70">
-          <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-          all systems operational · Shanghai
-        </div>
+    <footer className="border-t-2 border-dashed border-ink/20 pt-8 pb-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="flex items-center gap-2 font-semibold">
+        <span className="inline-block h-3 w-3 rounded-md bg-lilac border-2 border-ink" />© 2026
+        focus.beer · built by one person, with love
       </div>
-      <div className="mt-4 text-center text-ink/45">
+      <div className="text-ink/45">
         <a
           href="http://beian.miit.gov.cn/"
           target="_blank"
@@ -417,14 +434,18 @@ function Footer() {
           沪ICP备2026027285号-1
         </a>
       </div>
+      <div className="flex items-center gap-2 opacity-70">
+        <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+        all systems operational · Shanghai
+      </div>
     </footer>
   )
 }
 
-function StudioSite({ user }) {
+function StudioSite({ user, onLogout }) {
   return (
     <main className="min-h-screen w-full bg-blush text-ink font-sans overflow-x-hidden">
-      <Navbar user={user} />
+      <Navbar user={user} onLogout={onLogout} />
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 relative">
         {/* 背景光斑 */}
         <div className="pointer-events-none absolute -top-10 -right-16 h-72 w-72 bg-sky/50 blur-3xl animate-blob" />
@@ -444,7 +465,7 @@ function StudioSite({ user }) {
 // 门禁：仅站主 ning 看到完整官网导航；非 ning / 未登录看静态「专注」页；
 // 导航栏显示登录用户名。本地 dev（Vite）直接当 ning，方便看效果。
 export default function App() {
-  const { isAuthenticated, isLoading, getIdTokenClaims, handleSignInCallback, signIn } = useLogto()
+  const { isAuthenticated, isLoading, getIdTokenClaims, handleSignInCallback, signIn, signOut } = useLogto()
   const [user, setUser] = useState(null)
   const [ready, setReady] = useState(false)
 
@@ -476,6 +497,9 @@ export default function App() {
 
   if (!ready) return <div className="min-h-screen w-full bg-blush" />
   const isNing = (user?.username || '') === 'ning'
-  if (!isNing) return <StaticFocus authed={isAuthenticated} onLogin={() => signIn(REDIRECT_URI)} />
-  return <StudioSite user={user} />
+  const login = () => signIn(REDIRECT_URI)
+  const logout = () => signOut(POST_LOGOUT_URI)
+  if (!isNing)
+    return <StaticFocus user={user} authed={isAuthenticated} onLogin={login} onLogout={logout} />
+  return <StudioSite user={user} onLogout={logout} />
 }
