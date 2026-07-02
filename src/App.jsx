@@ -373,10 +373,10 @@ function About() {
         </p>
         <div className="flex flex-wrap gap-3">
           <a
-            href="mailto:jerry.h2oslabs@gmail.com"
+            href="mailto:zning1003@gmail.com"
             className="px-4 py-2 rounded-full bg-ink text-blush text-xs font-bold"
           >
-            jerry.h2oslabs@gmail.com
+            zning1003@gmail.com
           </a>
           <a
             href="https://github.com/zhaomaota97"
