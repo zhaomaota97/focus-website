@@ -364,7 +364,7 @@ function About() {
     <section id="about" className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 mb-24">
       <div>
         <h4 className="font-display text-3xl font-bold mb-6 inline-block relative">
-          关于工作室
+          关于我
           <span className="absolute -bottom-1 left-0 right-0 h-3 bg-amber -z-10 -skew-y-2" />
         </h4>
         <p className="text-ink/70 leading-relaxed max-w-md mb-6">
