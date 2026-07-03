@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLogto } from '@logto/react'
+import { useLogto, useHandleSignInCallback } from '@logto/react'
 import { PlatformIcon, PLATFORM_LABEL } from './icons.jsx'
 import {
   NAV_LINKS,
@@ -464,8 +464,18 @@ function StudioSite({ user, onLogout }) {
 
 // 门禁：仅站主 ning 看到完整官网导航；非 ning / 未登录看静态「专注」页；
 // 导航栏显示登录用户名。本地 dev（Vite）直接当 ning，方便看效果。
+// 登录回调页：useLogto 不含 handleSignInCallback，须用专用 hook。
+// /callback 是整页重定向到达（全新挂载），故在此提前 return 不违反 hooks 规则。
+function Callback() {
+  useHandleSignInCallback(() => window.location.replace('/'))
+  return <div className="min-h-screen w-full bg-blush" />
+}
+
 export default function App() {
-  const { isAuthenticated, isLoading, getIdTokenClaims, handleSignInCallback, signIn, signOut } = useLogto()
+  if (!DEV && typeof window !== 'undefined' && window.location.pathname === '/callback') {
+    return <Callback />
+  }
+  const { isAuthenticated, isLoading, getIdTokenClaims, signIn, signOut } = useLogto()
   const [user, setUser] = useState(null)
   const [ready, setReady] = useState(false)
 
@@ -473,12 +483,6 @@ export default function App() {
     if (DEV) {
       setUser({ username: 'ning' })
       setReady(true)
-      return
-    }
-    if (window.location.pathname === '/callback') {
-      handleSignInCallback(window.location.href)
-        .then(() => window.location.assign('/'))
-        .catch(() => window.location.assign('/'))
       return
     }
     if (isLoading) return
