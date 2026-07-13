@@ -10,10 +10,9 @@ import {
   PLATFORMS,
   CHANGELOG,
 } from './data.js'
-import StaticFocus from './StaticFocus.jsx'
 import { REDIRECT_URI, POST_LOGOUT_URI, DEV } from './logto.js'
 
-function Navbar({ user, onLogout }) {
+function Navbar({ user, authed, onLogin, onLogout }) {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const name = user?.username || user?.name || '站主'
@@ -40,28 +39,38 @@ function Navbar({ user, onLogout }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="relative hidden sm:block" onMouseLeave={() => setMenuOpen(false)}>
+          {authed ? (
+            <div className="relative hidden sm:block" onMouseLeave={() => setMenuOpen(false)}>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+                {name}
+                <span className="opacity-70">▾</span>
+              </button>
+              {menuOpen && (
+                <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
+                  >
+                    退出登录
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
             <button
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
+              onClick={onLogin}
+              className="hidden sm:inline-flex items-center rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-              {name}
-              <span className="opacity-70">▾</span>
+              登录
             </button>
-            {menuOpen && (
-              <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
-                <button
-                  type="button"
-                  onClick={onLogout}
-                  className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
-                >
-                  退出登录
-                </button>
-              </div>
-            )}
-          </div>
+          )}
 
           {/* 汉堡按钮:仅移动端 */}
           <button
@@ -110,13 +119,23 @@ function Navbar({ user, onLogout }) {
                 {l.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={onLogout}
-              className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
-            >
-              {name} · 退出登录
-            </button>
+            {authed ? (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
+              >
+                {name} · 退出登录
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onLogin}
+                className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
+              >
+                登录
+              </button>
+            )}
           </div>
         )}
       </nav>
@@ -442,10 +461,10 @@ function Footer() {
   )
 }
 
-function StudioSite({ user, onLogout }) {
+function StudioSite({ user, authed, onLogin, onLogout }) {
   return (
     <main className="min-h-screen w-full bg-blush text-ink font-sans overflow-x-hidden">
-      <Navbar user={user} onLogout={onLogout} />
+      <Navbar user={user} authed={authed} onLogin={onLogin} onLogout={onLogout} />
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 relative">
         {/* 背景光斑 */}
         <div className="pointer-events-none absolute -top-10 -right-16 h-72 w-72 bg-sky/50 blur-3xl animate-blob" />
@@ -462,8 +481,7 @@ function StudioSite({ user, onLogout }) {
   )
 }
 
-// 门禁：仅站主 ning 看到完整官网导航；非 ning / 未登录看静态「专注」页；
-// 导航栏显示登录用户名。本地 dev（Vite）直接当 ning，方便看效果。
+// 所有访客都能看到完整官网；登录状态仅影响导航栏的登录/退出入口。
 // 登录回调页：useLogto 不含 handleSignInCallback，须用专用 hook。
 // /callback 是整页重定向到达（全新挂载），故在此提前 return 不违反 hooks 规则。
 function Callback() {
@@ -471,10 +489,7 @@ function Callback() {
   return <div className="min-h-screen w-full bg-blush" />
 }
 
-export default function App() {
-  if (!DEV && typeof window !== 'undefined' && window.location.pathname === '/callback') {
-    return <Callback />
-  }
+function MainApp() {
   const { isAuthenticated, isLoading, getIdTokenClaims, signIn, signOut } = useLogto()
   const [user, setUser] = useState(null)
   const [ready, setReady] = useState(false)
@@ -500,10 +515,14 @@ export default function App() {
   }, [isLoading, isAuthenticated])
 
   if (!ready) return <div className="min-h-screen w-full bg-blush" />
-  const isNing = (user?.username || '') === 'ning'
   const login = () => signIn(REDIRECT_URI)
   const logout = () => signOut(POST_LOGOUT_URI)
-  if (!isNing)
-    return <StaticFocus user={user} authed={isAuthenticated} onLogin={login} onLogout={logout} />
-  return <StudioSite user={user} onLogout={logout} />
+  return <StudioSite user={user} authed={isAuthenticated} onLogin={login} onLogout={logout} />
+}
+
+export default function App() {
+  if (!DEV && typeof window !== 'undefined' && window.location.pathname === '/callback') {
+    return <Callback />
+  }
+  return <MainApp />
 }
