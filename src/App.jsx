@@ -279,7 +279,7 @@ function Projects() {
   )
 }
 
-function Account() {
+function Account({ onLogin }) {
   return (
     <section id="account" className="mb-32 md:mb-40">
       <div className="relative flex flex-col md:flex-row items-center gap-12 bg-cream/60 backdrop-blur-sm p-8 md:p-14 rounded-[60px] border-[3px] border-dashed border-lilac">
@@ -308,17 +308,18 @@ function Account() {
             ))}
           </ul>
           <div className="flex gap-3 flex-wrap">
-            <a
-              href="#"
+            <button
+              type="button"
+              onClick={onLogin}
               className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-sticker hover:-translate-y-1 transition-transform"
             >
               创建账号
-            </a>
+            </button>
             <a
-              href="#"
+              href="#projects"
               className="px-6 py-3 border-[3px] border-ink rounded-2xl font-bold text-sm hover:bg-amber transition-colors"
             >
-              了解详情
+              查看支持的应用
             </a>
           </div>
         </div>
@@ -472,7 +473,7 @@ function StudioSite({ user, authed, onLogin, onLogout }) {
 
         <Hero />
         <Projects />
-        <Account />
+        <Account onLogin={onLogin} />
         <Platforms />
         <About />
         <Footer />
