@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -124,7 +124,7 @@
         </ul>
 
         <div class="actions">
-          <a class="btn" id="apk" href="https://caixin.focus.beer/download/caixin-app.apk" download>
+          <a class="btn" id="apk" href="/download/caixin-app.apk" download>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" />
             </svg>
@@ -147,7 +147,7 @@
     <script>
       // 安装包还没构建好时给出明确提示，避免点出 404
       (async () => {
-        const url = 'https://caixin.focus.beer/download/caixin-app.apk'
+        const url = '/download/caixin-app.apk'
         const btn = document.getElementById('apk')
         const meta = document.getElementById('meta')
         try {

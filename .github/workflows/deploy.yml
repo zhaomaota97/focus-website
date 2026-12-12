@@ -13,4 +13,6 @@ jobs:
       app: focus-website
       domain: focus.beer,www.focus.beer
       node_version: '22'
+      # 安卓安装包放在宿主机目录，挂进 nginx 静态目录，与下载页同源
+      volumes: /srv/stack/focus-website/download:/usr/share/nginx/html/download:ro
     secrets: inherit
