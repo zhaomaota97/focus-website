@@ -183,7 +183,7 @@ export const PLATFORMS = [
 
 // 更新日志（真实里程碑，先大概写）
 export const CHANGELOG = [
-  { text: 'weave 上线 · AI 生成网页与联机游戏', date: '2026.07', dot: 'bg-amber' },
+  { text: '看财新上线 · 网页与安卓双端，统一账号登录', date: '2026.12', dot: 'bg-amber' },
   { text: '全平台 LLM 收口到统一网关', date: '2026.06', dot: 'bg-lilac' },
   { text: 'recall 迁出 Supabase · 接入统一账号', date: '2026.06', dot: 'bg-sky' },
   { text: 'reader / study 纳入统一平台', date: '2026.05', dot: 'bg-amber' },
