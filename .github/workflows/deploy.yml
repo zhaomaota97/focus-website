@@ -1,0 +1,16 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 统一部署流程（所有 focus 仓库同一个 workflow，见 focus-infra 仓库）
+jobs:
+  deploy:
+    uses: zhaomaota97/focus-infra/.github/workflows/deploy-app.yml@v1
+    with:
+      app: focus-website
+      domain: focus.beer,www.focus.beer
+      node_version: '22'
+    secrets: inherit
