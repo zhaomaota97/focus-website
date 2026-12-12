@@ -10,10 +10,11 @@ import {
   PLATFORMS,
   CHANGELOG,
 } from './data.js'
-import { REDIRECT_URI, POST_LOGOUT_URI } from './logto.js'
+import { REDIRECT_URI, POST_LOGOUT_URI, ADMIN_CONSOLE_URL, isAdmin } from './logto.js'
 
 // 登录/账号由 Logto 统一提供（auth.focus.beer），未登录时仍展示完整官网。
-function Navbar({ user, authed, onLogin, onLogout }) {
+// admin 角色（default 租户 Roles 里的 `admin`）会看到额外的管理入口。
+function Navbar({ user, authed, admin, onLogin, onLogout }) {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const name = user?.username || user?.name || '已登录'
@@ -49,10 +50,25 @@ function Navbar({ user, authed, onLogin, onLogout }) {
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
                 {name}
+                {admin && (
+                  <span className="rounded-full bg-amber text-ink px-1.5 py-0.5 text-[10px] font-bold">
+                    管理员
+                  </span>
+                )}
                 <span className="opacity-70">▾</span>
               </button>
               {menuOpen && (
                 <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
+                  {admin && (
+                    <a
+                      href={ADMIN_CONSOLE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber hover:text-ink transition-colors"
+                    >
+                      管理后台 ↗
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={onLogout}
@@ -126,7 +142,7 @@ function Navbar({ user, authed, onLogin, onLogout }) {
                 onClick={onLogout}
                 className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
               >
-                {name} · 退出登录
+                {admin ? `${name} · 管理员` : name} · 退出登录
               </button>
             ) : (
               <button
@@ -463,10 +479,16 @@ function Footer() {
   )
 }
 
-function StudioSite({ user, authed, onLogin, onLogout }) {
+function StudioSite({ user, authed, admin, onLogin, onLogout }) {
   return (
     <main className="min-h-screen w-full bg-blush text-ink font-sans overflow-x-hidden">
-      <Navbar user={user} authed={authed} onLogin={onLogin} onLogout={onLogout} />
+      <Navbar
+        user={user}
+        authed={authed}
+        admin={admin}
+        onLogin={onLogin}
+        onLogout={onLogout}
+      />
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 relative">
         {/* 背景光斑 */}
         <div className="pointer-events-none absolute -top-10 -right-16 h-72 w-72 bg-sky/50 blur-3xl animate-blob" />
@@ -515,6 +537,7 @@ function MainApp() {
     <StudioSite
       user={user}
       authed={isAuthenticated}
+      admin={isAdmin(user)}
       onLogin={() => signIn(REDIRECT_URI)}
       onLogout={() => signOut(POST_LOGOUT_URI)}
     />
