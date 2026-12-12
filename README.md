@@ -41,9 +41,17 @@ Node 版本见 `.nvmrc`（20）。
 
 ## 部署
 
-纯静态站点，`npm run build` 后把 `dist/` 发布到任意静态托管即可：
+推 `main` 即自动上线 **https://focus.beer**（`www.focus.beer` 同一份内容）。
 
-- **Vercel / Netlify / Cloudflare Pages**：连接仓库，Build 命令 `npm run build`，输出目录 `dist`（多为自动识别）。
-- **任意静态服务器**：直接托管 `dist/` 内容。
+流水线统一放在 [`focus-infra`](https://github.com/zhaomaota97/focus-infra)：GitHub Actions 构建 → 镜像经 SSH 送到 ECS → 渲染 compose → Traefik 自动路由并签发证书 → 健康检查失败自动回滚。本仓库只需要 `.github/workflows/deploy.yml` 那 9 行。
 
-上线后记得把 `index.html` 里 `og:url` / `og:image` / `twitter:image` 的 `https://example.com` 换成真实域名（分享预览图需要绝对地址）。
+服务器上的落地位置：
+
+| 项 | 位置 |
+|---|---|
+| 容器 | `focus-website`（内网，不占宿主端口） |
+| compose | `/srv/stack/focus-website/compose.yml`（流水线生成，勿手改） |
+| 边缘 | `/srv/edge/traefik`，TLS 证书自动续期，无需 certbot |
+
+本地构建仍然是 `npm run build`，产物在 `dist/`。
+
