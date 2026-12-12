@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react'
-import { useLogto, useHandleSignInCallback } from '@logto/react'
+import { useState } from 'react'
 import { PlatformIcon, PLATFORM_LABEL } from './icons.jsx'
 import {
   NAV_LINKS,
@@ -10,12 +9,10 @@ import {
   PLATFORMS,
   CHANGELOG,
 } from './data.js'
-import { REDIRECT_URI, POST_LOGOUT_URI, DEV } from './logto.js'
 
-function Navbar({ user, authed, onLogin, onLogout }) {
+// 纯官网：无登录/账号集成，导航栏入口仅保留外观（暂不接任何认证后端）。
+function Navbar() {
   const [open, setOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const name = user?.username || user?.name || '站主'
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-10 pt-6">
@@ -39,38 +36,12 @@ function Navbar({ user, authed, onLogin, onLogout }) {
         </div>
 
         <div className="flex items-center gap-2">
-          {authed ? (
-            <div className="relative hidden sm:block" onMouseLeave={() => setMenuOpen(false)}>
-              <button
-                type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                {name}
-                <span className="opacity-70">▾</span>
-              </button>
-              {menuOpen && (
-                <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
-                  <button
-                    type="button"
-                    onClick={onLogout}
-                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
-                  >
-                    退出登录
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={onLogin}
-              className="hidden sm:inline-flex items-center rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
-            >
-              登录
-            </button>
-          )}
+          <button
+            type="button"
+            className="hidden sm:inline-flex items-center rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
+          >
+            登录
+          </button>
 
           {/* 汉堡按钮:仅移动端 */}
           <button
@@ -119,23 +90,12 @@ function Navbar({ user, authed, onLogin, onLogout }) {
                 {l.label}
               </a>
             ))}
-            {authed ? (
-              <button
-                type="button"
-                onClick={onLogout}
-                className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
-              >
-                {name} · 退出登录
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onLogin}
-                className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
-              >
-                登录
-              </button>
-            )}
+            <button
+              type="button"
+              className="mt-1 px-4 py-3 rounded-2xl bg-ink text-blush text-sm font-bold text-center"
+            >
+              登录
+            </button>
           </div>
         )}
       </nav>
@@ -279,7 +239,7 @@ function Projects() {
   )
 }
 
-function Account({ onLogin }) {
+function Account() {
   return (
     <section id="account" className="mb-32 md:mb-40">
       <div className="relative flex flex-col md:flex-row items-center gap-12 bg-cream/60 backdrop-blur-sm p-8 md:p-14 rounded-[60px] border-[3px] border-dashed border-lilac">
@@ -310,7 +270,6 @@ function Account({ onLogin }) {
           <div className="flex gap-3 flex-wrap">
             <button
               type="button"
-              onClick={onLogin}
               className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-sticker hover:-translate-y-1 transition-transform"
             >
               创建账号
@@ -462,10 +421,10 @@ function Footer() {
   )
 }
 
-function StudioSite({ user, authed, onLogin, onLogout }) {
+function StudioSite() {
   return (
     <main className="min-h-screen w-full bg-blush text-ink font-sans overflow-x-hidden">
-      <Navbar user={user} authed={authed} onLogin={onLogin} onLogout={onLogout} />
+      <Navbar />
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24 relative">
         {/* 背景光斑 */}
         <div className="pointer-events-none absolute -top-10 -right-16 h-72 w-72 bg-sky/50 blur-3xl animate-blob" />
@@ -473,7 +432,7 @@ function StudioSite({ user, authed, onLogin, onLogout }) {
 
         <Hero />
         <Projects />
-        <Account onLogin={onLogin} />
+        <Account />
         <Platforms />
         <About />
         <Footer />
@@ -482,48 +441,5 @@ function StudioSite({ user, authed, onLogin, onLogout }) {
   )
 }
 
-// 所有访客都能看到完整官网；登录状态仅影响导航栏的登录/退出入口。
-// 登录回调页：useLogto 不含 handleSignInCallback，须用专用 hook。
-// /callback 是整页重定向到达（全新挂载），故在此提前 return 不违反 hooks 规则。
-function Callback() {
-  useHandleSignInCallback(() => window.location.replace('/'))
-  return <div className="min-h-screen w-full bg-blush" />
-}
+export default StudioSite
 
-function MainApp() {
-  const { isAuthenticated, isLoading, getIdTokenClaims, signIn, signOut } = useLogto()
-  const [user, setUser] = useState(null)
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    if (DEV) {
-      setUser({ username: 'ning' })
-      setReady(true)
-      return
-    }
-    if (isLoading) return
-    if (isAuthenticated) {
-      getIdTokenClaims()
-        .then((c) => {
-          setUser(c)
-          setReady(true)
-        })
-        .catch(() => setReady(true))
-    } else {
-      setReady(true)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading, isAuthenticated])
-
-  if (!ready) return <div className="min-h-screen w-full bg-blush" />
-  const login = () => signIn(REDIRECT_URI)
-  const logout = () => signOut(POST_LOGOUT_URI)
-  return <StudioSite user={user} authed={isAuthenticated} onLogin={login} onLogout={logout} />
-}
-
-export default function App() {
-  if (!DEV && typeof window !== 'undefined' && window.location.pathname === '/callback') {
-    return <Callback />
-  }
-  return <MainApp />
-}

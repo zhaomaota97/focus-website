@@ -1,6 +1,6 @@
-# Kai Labs 落地页
+# Focus.beer 官网
 
-用 **Vite + React 19 + Tailwind CSS v4** 从原始静态网页还原的源码工程，视觉效果与原站点一致。
+focus.beer 主站（纯静态官网，无登录 / 账号系统依赖）。用 **Vite + React 19 + Tailwind CSS v4** 构建。
 
 ## 开发
 

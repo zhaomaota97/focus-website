@@ -1,5 +1,5 @@
 {
-  "name": "kai-labs",
+  "name": "focus-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -14,7 +14,6 @@
   "dependencies": {
     "@fontsource-variable/figtree": "^5.2.10",
     "@fontsource-variable/outfit": "^5.2.8",
-    "@logto/react": "^3.0.16",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
