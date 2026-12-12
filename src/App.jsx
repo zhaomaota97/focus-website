@@ -207,12 +207,22 @@ function Hero() {
 }
 
 function ProjectCard({ p }) {
+  const openMain = () => {
+    if (p.href) window.open(p.href, '_blank', 'noopener')
+  }
+
   return (
-    <a
-      href={p.href || '#'}
-      target={p.href && p.href.startsWith('http') ? '_blank' : undefined}
-      rel="noreferrer"
-      className={`group ${p.wrapper} p-8 rounded-[40px] min-h-[300px] flex flex-col justify-between transition-all duration-500 hover:rotate-0 hover:-translate-y-1 relative overflow-hidden`}
+    <div
+      role="link"
+      tabIndex={0}
+      onClick={openMain}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          openMain()
+        }
+      }}
+      className={`group cursor-pointer ${p.wrapper} p-8 rounded-[40px] min-h-[300px] flex flex-col justify-between transition-all duration-500 hover:rotate-0 hover:-translate-y-1 relative overflow-hidden`}
     >
       <span
         className={`absolute -top-2 -right-2 font-display font-bold text-[8rem] leading-none ${p.numberColor} pointer-events-none select-none`}
@@ -240,18 +250,32 @@ function ProjectCard({ p }) {
         <h3 className="font-display text-3xl md:text-4xl font-bold mb-3 leading-tight">{p.name}</h3>
         <p className={`text-sm leading-relaxed ${p.descColor} max-w-sm`}>{p.desc}</p>
         <div className="mt-5 flex items-center gap-2 flex-wrap">
-          {p.platforms.map((t) => (
-            <span
-              key={t}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border-2 border-ink ${p.badgeClass}`}
-            >
-              <PlatformIcon type={t} />
-              {PLATFORM_LABEL[t]}
-            </span>
-          ))}
+          {p.platforms.map((t) => {
+            const isDownload = t === 'android' && p.androidHref
+            const link = isDownload ? p.androidHref : p.href
+            return (
+              <a
+                key={t}
+                href={link || '#'}
+                target={link && link.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                title={
+                  isDownload ? '下载安卓安装包' : `打开${PLATFORM_LABEL[t]}版`
+                }
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border-2 border-ink transition-colors ${p.badgeClass} ${
+                  isDownload ? 'hover:bg-ink hover:text-cream' : 'hover:bg-ink hover:text-cream'
+                }`}
+              >
+                <PlatformIcon type={t} />
+                {PLATFORM_LABEL[t]}
+                {isDownload && <span aria-hidden="true">↓</span>}
+              </a>
+            )
+          })}
         </div>
       </div>
-    </a>
+    </div>
   )
 }
 
