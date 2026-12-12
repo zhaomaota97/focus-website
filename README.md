@@ -1,6 +1,10 @@
 # Focus.beer 官网
 
-focus.beer 主站（纯静态官网，无登录 / 账号系统依赖）。用 **Vite + React 19 + Tailwind CSS v4** 构建。
+focus.beer 主站。用 **Vite + React 19 + Tailwind CSS v4** 构建，登录接 **Logto**（`auth.focus.beer`）。
+
+- 登录方式：用户名/密码 或 手机号验证码（Logto 统一账号，见 [focus-auth](../focus-auth)）
+- 客户端：Logto 应用 `focus-web`（SPA + PKCE），回调 `https://focus.beer/callback`
+- 未登录也能看完整官网；登录后导航栏显示用户名，可退出
 
 ## 开发
 
