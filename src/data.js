@@ -52,7 +52,7 @@ export const PROJECTS = [
     platforms: ['web', 'android'],
     badgeClass: 'bg-cream text-ink',
     href: 'https://recall.focus.beer',
-    androidHref: '/download/recall-app.apk',
+    androidHref: '/app/recall/',
   },
   {
     number: '03',
