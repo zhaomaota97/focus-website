@@ -14,6 +14,8 @@ jobs:
       domain: focus.beer,www.focus.beer
       node_version: '22'
       compress: true
+      # 静态资源走 CDN（index.html 仍由源站 nginx 提供）
+      build_command: "CDN_BASE=https://static.focus.beer npm ci && CDN_BASE=https://static.focus.beer npm run build"
       # 安卓安装包放在宿主机目录，挂进 nginx 静态目录，与下载页同源
       volumes: /srv/stack/focus-website/download:/usr/share/nginx/html/download:ro
     secrets: inherit
