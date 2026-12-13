@@ -59,10 +59,9 @@
       .brand { display: flex; align-items: center; gap: 14px; position: relative; }
       .mark {
         width: 56px; height: 56px; border-radius: 16px;
-        background: var(--lilac); color: var(--cream);
         border: 2.5px solid var(--ink);
-        display: grid; place-items: center;
-        font-size: 26px; font-weight: 800;
+        display: block; object-fit: cover;
+        background: var(--lilac);
       }
       .brand h1 { font-size: 28px; margin: 0; line-height: 1.2; }
       .brand p { margin: 4px 0 0; font-size: 12px; letter-spacing: .12em; opacity: .55; font-weight: 700; }
@@ -138,7 +137,7 @@
         <div class="blob b"></div>
 
         <div class="brand">
-          <div class="mark">财</div>
+          <img class="mark" src="/app/caixin/icon.png" alt="看财新图标" width="56" height="56" />
           <div>
             <h1>看财新</h1>
             <p>CAIXIN WEEKLY · ANDROID</p>
@@ -207,7 +206,7 @@
             btn.setAttribute('href', `/download/${v.file}`);
             btn.setAttribute('download', v.file);
             meta.innerHTML =
-              `<b>v${v.versionName}</b> · build ${v.versionCode} · ${fmtSize(v.size)}<br>` +
+              `<b>v${v.versionName}</b> · ${fmtSize(v.size)}<br>` +
               `<span class="meta-time">${fmtTime(v.builtAt)} 发布</span>`;
             return;
           }
