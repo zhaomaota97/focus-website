@@ -202,8 +202,9 @@
           const res = await fetch(`/download/${APP}-version.json`, { cache: 'no-store' });
           if (res.ok) {
             const v = await res.json();
-            // 指向版本化文件：换了版本就是新 URL，缓存/断点续传不会串味
-            btn.setAttribute('href', `/download/${v.file}`);
+            // 清单里的 url 优先（指向 CDN）；没有就退回同源版本化文件
+            const href = v.url || `/download/${v.file}`;
+            btn.setAttribute('href', href);
             btn.setAttribute('download', v.file);
             meta.innerHTML =
               `<b>v${v.versionName}</b> · ${fmtSize(v.size)}<br>` +
