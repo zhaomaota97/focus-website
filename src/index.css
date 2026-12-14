@@ -78,10 +78,11 @@ button:focus-visible {
   }
 }
 
-/* 深色按钮专用：柔和的同色系投影（硬贴纸阴影在深底上会糊成一块，显得脏） */
-@utility shadow-cta {
-  box-shadow: 0 10px 22px -8px color-mix(in oklab, var(--color-ink) 55%, transparent);
+/* 深色按钮的贴纸阴影：保留硬边风格，但用「墨色 × 底色」的中间调，
+   既有投影感，又不会像纯彩色/纯黑那样突兀 */
+@utility shadow-sticker-ink {
+  box-shadow: 8px 8px 0 color-mix(in oklab, var(--color-ink) 18%, var(--color-blush));
 }
-@utility shadow-cta-hover {
-  box-shadow: 0 16px 28px -10px color-mix(in oklab, var(--color-ink) 45%, transparent);
+@utility shadow-sticker-ink-hover {
+  box-shadow: 11px 11px 0 color-mix(in oklab, var(--color-ink) 14%, var(--color-blush));
 }
