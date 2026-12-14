@@ -268,15 +268,14 @@ function ProjectCard({ p }) {
 
       <div className="flex items-start justify-between gap-4 relative">
         {p.logo ? (
-          /* 容器裁切 + 图片放大一点：把源图自带的白边裁掉，logo 才会贴满这个形状 */
-          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-[2.5px] border-ink block">
-            <img
-              src={p.logo}
-              alt={`${p.name} logo`}
-              className="h-full w-full object-cover scale-[1.08]"
-              loading="lazy"
-            />
-          </span>
+          /* logo 直接用图形自带的圆角形状：不加底色和内描边，源图的透明边缘就不会在
+             边框内侧漏出一圈浅色缝隙（贴纸描边只留给文字占位块） */
+          <img
+            src={p.logo}
+            alt={`${p.name} logo`}
+            className="h-14 w-14 shrink-0 rounded-2xl object-cover"
+            loading="lazy"
+          />
         ) : (
           <div
             className={`h-14 w-14 rounded-2xl border-[2.5px] border-ink flex items-center justify-center font-display text-xl ${p.iconClass}`}
