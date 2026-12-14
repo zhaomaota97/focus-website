@@ -211,7 +211,7 @@ function Hero() {
         <div className="flex flex-wrap gap-3 shrink-0">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-2xl bg-ink text-blush px-6 py-4 text-sm font-bold shadow-sticker-lilac hover:-translate-y-1 hover:translate-x-0 transition-transform"
+            className="inline-flex items-center gap-2 rounded-2xl bg-ink text-blush px-6 py-4 text-sm font-bold shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
           >
             查看全部 6 款
             <IconArrowRight size={16} />
@@ -268,12 +268,15 @@ function ProjectCard({ p }) {
 
       <div className="flex items-start justify-between gap-4 relative">
         {p.logo ? (
-          <img
-            src={p.logo}
-            alt={`${p.name} logo`}
-            className="h-14 w-14 rounded-2xl border-[2.5px] border-ink object-cover bg-cream"
-            loading="lazy"
-          />
+          /* 容器裁切 + 图片放大一点：把源图自带的白边裁掉，logo 才会贴满这个形状 */
+          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-[2.5px] border-ink bg-cream block">
+            <img
+              src={p.logo}
+              alt={`${p.name} logo`}
+              className="h-full w-full object-cover scale-[1.18]"
+              loading="lazy"
+            />
+          </span>
         ) : (
           <div
             className={`h-14 w-14 rounded-2xl border-[2.5px] border-ink flex items-center justify-center font-display text-xl ${p.iconClass}`}
@@ -380,7 +383,7 @@ function Account({ onLogin }) {
             <button
               type="button"
               onClick={onLogin}
-              className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-sticker-amber hover:-translate-y-1 transition-transform"
+              className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
             >
               创建账号
             </button>

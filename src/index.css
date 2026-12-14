@@ -77,3 +77,11 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 深色按钮专用：柔和的同色系投影（硬贴纸阴影在深底上会糊成一块，显得脏） */
+@utility shadow-cta {
+  box-shadow: 0 10px 22px -8px color-mix(in oklab, var(--color-ink) 55%, transparent);
+}
+@utility shadow-cta-hover {
+  box-shadow: 0 16px 28px -10px color-mix(in oklab, var(--color-ink) 45%, transparent);
+}
