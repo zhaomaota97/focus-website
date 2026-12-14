@@ -57,11 +57,10 @@
       .blob.a { background: var(--sky); top: -90px; right: -60px; }
       .blob.b { background: var(--lilac); bottom: -110px; left: -70px; }
       .brand { display: flex; align-items: center; gap: 14px; position: relative; }
+      /* 用烘焙好的圆角贴片：不描边、不铺底色 */
       .mark {
-        width: 56px; height: 56px; border-radius: 16px;
-        border: 2.5px solid var(--ink);
+        width: 56px; height: 56px; border-radius: 25%;
         display: block; object-fit: cover;
-        background: #fff;
       }
       .brand h1 { font-size: 28px; margin: 0; line-height: 1.2; }
       .brand p { margin: 4px 0 0; font-size: 12px; letter-spacing: .12em; opacity: .55; font-weight: 700; }
@@ -137,7 +136,7 @@
         <div class="blob b"></div>
 
         <div class="brand">
-          <img class="mark" src="/app/recall/icon.png" alt="Recall 图标" width="56" height="56" />
+          <img class="mark" src="/logos/recall-logo.png" alt="Recall 图标" width="56" height="56" />
           <div>
             <h1>Recall</h1>
             <p>RECALL · ANDROID</p>
