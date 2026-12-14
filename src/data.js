@@ -21,6 +21,7 @@ export const PROJECTS = [
     numberColor: 'text-ink/10',
     wrapper: 'md:col-span-6 rotate-1 bg-lilac text-ink shadow-sticker-lilac',
     icon: '财',
+    logo: '/app/caixin/icon.png',
     iconClass: 'bg-cream text-lilac',
     status: '已上线',
     statusClass: 'bg-cream text-ink',
@@ -40,6 +41,7 @@ export const PROJECTS = [
     numberColor: 'text-ink/10',
     wrapper: 'md:col-span-6 md:col-start-7 -rotate-2 md:mt-14 bg-sky text-ink shadow-sticker-sky',
     icon: 'R',
+    logo: '/app/recall/icon.png',
     iconClass: 'bg-cream text-sky',
     status: '已上线',
     statusClass: 'bg-cream text-ink',
@@ -78,6 +80,7 @@ export const PROJECTS = [
     wrapper:
       'md:col-span-7 md:col-start-6 -rotate-1 bg-cream text-ink border-[3px] border-ink shadow-sticker',
     icon: '账',
+    logo: '/logos/zzb.svg',
     iconClass: 'bg-lilac text-cream',
     status: '已上线',
     statusClass: 'bg-cream text-ink',
@@ -115,6 +118,7 @@ export const PROJECTS = [
     wrapper:
       'md:col-span-6 md:col-start-7 rotate-2 md:-mt-10 bg-ink text-blush shadow-sticker-lilac',
     icon: '火',
+    logo: '/logos/openham.png',
     iconClass: 'bg-amber text-ink',
     status: '已上线',
     statusClass: 'bg-amber text-ink',

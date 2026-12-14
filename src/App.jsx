@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useLogto, useHandleSignInCallback } from '@logto/react'
 import { PlatformIcon, PLATFORM_LABEL } from './icons.jsx'
+import { IconArrowRight, IconChevronDown } from './ui-icons.jsx'
 import {
   NAV_LINKS,
   STATS,
@@ -16,7 +17,27 @@ import { REDIRECT_URI, POST_LOGOUT_URI } from './logto.js'
 function Navbar({ user, authed, onLogin, onLogout }) {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const accountRef = useRef(null)
   const name = user?.username || user?.name || '已登录'
+
+  // 点空白处 / 按 Esc 关闭账号菜单（鼠标划走也会关，但菜单与按钮之间没有空隙，不会误关）
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (e) => {
+      if (accountRef.current && !accountRef.current.contains(e.target)) setMenuOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('touchstart', close)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('touchstart', close)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-10 pt-6">
@@ -41,25 +62,39 @@ function Navbar({ user, authed, onLogin, onLogout }) {
 
         <div className="flex items-center gap-2">
           {authed ? (
-            <div className="relative hidden sm:block" onMouseLeave={() => setMenuOpen(false)}>
+            <div
+              ref={accountRef}
+              className="relative hidden sm:block"
+              onMouseEnter={() => setMenuOpen(true)}
+              onMouseLeave={() => setMenuOpen(false)}
+            >
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-ink text-blush px-4 py-2 text-xs font-bold cursor-pointer"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
                 {name}
-                <span className="opacity-70">▾</span>
+                <IconChevronDown size={11} className="opacity-70" />
               </button>
               {menuOpen && (
-                <div className="absolute right-0 top-full mt-2 min-w-[124px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2 z-50">
-                  <button
-                    type="button"
-                    onClick={onLogout}
-                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
+                /* pt-2 而不是 mt-2：让「按钮→菜单」之间没有无主空隙，鼠标下移不会触发 mouseleave */
+                <div className="absolute right-0 top-full pt-2 z-50">
+                  <div
+                    role="menu"
+                    className="min-w-[132px] rounded-2xl bg-cream border-[3px] border-ink shadow-sticker p-2"
                   >
-                    退出登录
-                  </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={onLogout}
+                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-lilac hover:text-cream transition-colors"
+                    >
+                      退出登录
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -176,9 +211,10 @@ function Hero() {
         <div className="flex flex-wrap gap-3 shrink-0">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-2xl bg-ink text-blush px-6 py-4 text-sm font-bold shadow-sticker hover:-translate-y-1 hover:translate-x-0 transition-transform"
+            className="inline-flex items-center gap-2 rounded-2xl bg-ink text-blush px-6 py-4 text-sm font-bold shadow-sticker-lilac hover:-translate-y-1 hover:translate-x-0 transition-transform"
           >
-            查看全部 6 款 →
+            查看全部 6 款
+            <IconArrowRight size={16} />
           </a>
           <a
             href="#account"
@@ -231,11 +267,20 @@ function ProjectCard({ p }) {
       </span>
 
       <div className="flex items-start justify-between gap-4 relative">
-        <div
-          className={`h-14 w-14 rounded-2xl border-[2.5px] border-ink flex items-center justify-center font-display text-xl ${p.iconClass}`}
-        >
-          {p.icon}
-        </div>
+        {p.logo ? (
+          <img
+            src={p.logo}
+            alt={`${p.name} logo`}
+            className="h-14 w-14 rounded-2xl border-[2.5px] border-ink object-cover bg-cream"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className={`h-14 w-14 rounded-2xl border-[2.5px] border-ink flex items-center justify-center font-display text-xl ${p.iconClass}`}
+          >
+            {p.icon}
+          </div>
+        )}
         <span
           className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border-2 border-ink ${p.statusClass}`}
         >
@@ -269,7 +314,6 @@ function ProjectCard({ p }) {
               >
                 <PlatformIcon type={t} />
                 {PLATFORM_LABEL[t]}
-                {isDownload && <span aria-hidden="true">↓</span>}
               </a>
             )
           })}
@@ -336,7 +380,7 @@ function Account({ onLogin }) {
             <button
               type="button"
               onClick={onLogin}
-              className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-sticker hover:-translate-y-1 transition-transform"
+              className="px-6 py-3.5 bg-ink text-blush rounded-2xl font-bold text-sm shadow-sticker-amber hover:-translate-y-1 transition-transform"
             >
               创建账号
             </button>
@@ -551,4 +595,3 @@ export default function App() {
   }
   return <MainApp />
 }
-
