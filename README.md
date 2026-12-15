@@ -10,12 +10,13 @@
 </p>
 
 <p align="center">
-  <img alt="react" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
-  <img alt="vite" src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white" />
-  <img alt="tailwind" src="https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" />
+  <a href="https://github.com/zhaomaota97/focus-website/actions/workflows/deploy.yml"><img alt="ci" src="https://github.com/zhaomaota97/focus-website/actions/workflows/deploy.yml/badge.svg?branch=main" /></a>
+  <a href="https://github.com/zhaomaota97/focus-website/commits/main"><img alt="last commit" src="https://img.shields.io/github/last-commit/zhaomaota97/focus-website?color=3da639" /></a>
+  <img alt="stack" src="https://img.shields.io/badge/stack-React-1f3a5f" />
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3da639" />
-  <img alt="deploy" src="https://img.shields.io/badge/deploy-ACR%20%2B%20Traefik-informational" />
-  <img alt="ecosystem" src="https://img.shields.io/badge/eco-Focus%20Suite-6f42c1" />
+  <img alt="deploy" src="https://img.shields.io/badge/deploy-static%20%2B%20CDN-2496ed" />
+  <a href="https://github.com/zhaomaota97/focus-infra/blob/main/docs/ECOSYSTEM.md"><img alt="ecosystem" src="https://img.shields.io/badge/eco-Focus%20Suite-6f42c1" /></a>
+  <a href="https://github.com/zhaomaota97/focus-website/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/zhaomaota97/focus-website?style=social" /></a>
 </p>
 
 > **本仓库是 [Focus 生态](https://github.com/zhaomaota97/focus-infra/blob/main/docs/ECOSYSTEM.md) 的一部分**：
@@ -35,6 +36,27 @@
 - **本地字体**：`@fontsource-variable/*` 打包进产物，不依赖 Google Fonts，大陆网络下也不会掉字体。
 - **产物即镜像**：`type: static` 流水线把 `dist/` 塞进 nginx 镜像，安卓安装包目录以只读卷挂进容器，与下载页同源。
 - **可复现的素材脚本**：`scripts/make-og.mjs` 生成社交分享图，`scripts/bake-logos.py` 把各产品 logo 烘焙成统一圆角贴片。
+
+## 🖼 界面预览
+
+> 真实截图（从线上环境抓取，非示意稿）。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhaomaota97/focus-infra/main/docs/assets/shots/shot-focus-website-desktop.png" alt="官网首页（桌面）" width="100%" />
+</p>
+<p align="center"><sub>官网首页（桌面）</sub></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhaomaota97/focus-infra/main/docs/assets/shots/shot-focus-website-mobile.png" alt="官网首页（移动端）" width="320" />
+</p>
+<p align="center"><sub>官网首页（移动端）</sub></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhaomaota97/focus-infra/main/docs/assets/shots/shot-focus-website-download.png" alt="App 下载页" width="100%" />
+</p>
+<p align="center"><sub>App 下载页</sub></p>
+
+---
 
 ## 🧭 生态位
 
